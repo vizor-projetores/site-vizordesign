@@ -84,34 +84,6 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // ===== Prévia que segue o cursor nas linhas de serviço (decorativa, só com mouse) =====
-  const peek = document.querySelector('.peek');
-  const peekImg = peek && peek.querySelector('img');
-  if (peek && finePointer && !reduce) {
-    let x = 0, y = 0, tx = 0, ty = 0, rot = 0, raf = 0, active = false;
-    const loop = () => {
-      const dx = tx - x;
-      x += dx * 0.16;
-      y += (ty - y) * 0.16;
-      rot += (Math.max(-8, Math.min(8, dx * 0.06)) - rot) * 0.2;   // inclina conforme a velocidade
-      peek.style.transform = 'translate3d(' + (x + 28) + 'px,' + (y - 110) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
-      raf = active || Math.abs(dx) > 0.5 ? requestAnimationFrame(loop) : 0;
-    };
-    document.querySelectorAll('.row').forEach(row => {
-      row.addEventListener('pointerenter', e => {
-        if (innerWidth < 900) return;
-        if (peekImg.getAttribute('src') !== row.dataset.img) peekImg.src = row.dataset.img;
-        if (!active && !peek.classList.contains('on')) { x = tx = e.clientX; y = ty = e.clientY; }
-        active = true;
-        peek.classList.add('on');
-        if (!raf) raf = requestAnimationFrame(loop);
-      });
-      row.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
-      row.addEventListener('pointerleave', () => { active = false; peek.classList.remove('on'); });
-    });
-    addEventListener('scroll', () => { if (active) { active = false; peek.classList.remove('on'); } }, { passive: true });
-  }
-
   // ===== Galeria de slides =====
   const rail = document.querySelector('.rail');
   const step = () => { const f = rail.querySelector('figure'); return f ? f.getBoundingClientRect().width + 16 : 300; };

@@ -141,11 +141,6 @@ p{margin:0}
   .row:hover .row-go svg{transform:rotate(-45deg)}
 }
 /* Prévia que segue o cursor (só desktop com mouse) */
-.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;margin:0;border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate3d(-999px,-999px,0);box-shadow:0 30px 60px -20px rgba(28,28,28,.4);transition:opacity 200ms ease}
-.peek.on{opacity:1}
-.peek img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 400ms var(--ease-out)}
-.peek.on img{transform:scale(1)}
-@media not ((hover:hover) and (pointer:fine)){.peek{display:none}}
 
 /* ---------- Portfólio ---------- */
 .case-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:20px}
@@ -313,7 +308,6 @@ p{margin:0}
   .js .clip.in{opacity:1}
   .js .clip img{transform:none;transition:none}
   .row-main h3,.row-go svg{transition:none}
-  .peek{display:none}
 }
 .foot-contact{display:grid;gap:8px;align-content:start}
 .foot-contact .foot-h{margin-bottom:2px}
